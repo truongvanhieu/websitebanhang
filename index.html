@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaTech - Thiết Bị Điện Tử</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cấu hình Tailwind và Font Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar cho đẹp hơn */
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hidden {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="shadow-lg bg-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-indigo-600 tracking-tight">
+                Mega<span class="text-teal-500">Tech</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-lg font-medium text-gray-700 hover:text-indigo-600 transition duration-150">Trang Chủ</a>
+                
+                <!-- Dropdown Danh mục -->
+                <div class="relative group">
+                    <button class="text-lg font-medium text-gray-700 hover:text-indigo-600 transition duration-150 py-4 flex items-center focus:outline-none">
+                        Sản Phẩm
+                        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute left-0 top-full mt-0 w-48 bg-white rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 transform scale-95 group-hover:scale-100 z-50 origin-top-left py-2 border border-gray-100">
+                        <a href="#Dien-Thoai" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Điện Thoại</a>
+                        <a href="#Laptop" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Laptop & PC</a>
+                        <a href="#Phu-Kien" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Phụ Kiện</a>
+                    </div>
+                </div>
+
+                <a href="#" class="text-lg font-medium text-gray-700 hover:text-indigo-600 transition duration-150">Giới Thiệu</a>
+            </nav>
+
+            <!-- Cart Icon -->
+            <button id="cart-button" class="relative p-2 text-gray-700 hover:text-indigo-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-150">
+                <!-- Icon Giỏ hàng -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span id="cart-counter" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
+                    0
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <main id="home">
+        <!-- Hero Section (Banner) -->
+        <section class="bg-indigo-700 text-white py-16 md:py-24 shadow-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">
+                    Công Nghệ Tuyệt Vời, Giá Cả Tuyệt Vời
+                </h1>
+                <p class="text-xl sm:text-2xl font-light mb-8 opacity-90">
+                    Khám phá các thiết bị điện tử mới nhất: Điện thoại, Laptop và hơn thế nữa.
+                </p>
+                <a href="#tat-ca-san-pham" class="inline-block px-10 py-4 text-xl font-bold bg-teal-500 text-indigo-900 rounded-full shadow-lg hover:bg-teal-400 transition duration-300 transform hover:scale-105">
+                    Mua Sắm Ngay
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="py-16 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">
+                    Sản Phẩm Nổi Bật
+                </h2>
+                
+                <div id="featured-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Featured Product Cards will be inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- All Products List Section -->
+        <section id="tat-ca-san-pham" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">
+                    Tất Cả Sản Phẩm
+                </h2>
+                
+                <div id="all-products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- All Product Cards will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Modal -->
+        <div id="notification-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900 bg-opacity-75 transition-opacity duration-300">
+            <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full mx-4 p-6 text-center transform transition-all duration-300 scale-90">
+                <p id="notification-message" class="text-lg font-semibold text-gray-800 mb-4">Sản phẩm đã được thêm vào giỏ hàng!</p>
+                <button onclick="hideNotification()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition duration-150 shadow-md">
+                    Tiếp tục mua sắm
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 MegaTech. Công Nghệ Trong Tầm Tay.</p>
+            <div class="mt-2 space-x-4 text-sm">
+                <a href="#" class="text-gray-400 hover:text-white transition duration-150">Chính sách Bảo hành</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-150">Tuyển dụng</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-150">Liên hệ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dữ liệu sản phẩm mẫu
+        const products = [
+            { id: 1, name: "Điện thoại thông minh X Pro", category: "Điện Thoại", price: 18990000, description: "Hiệu năng đỉnh cao, camera chuyên nghiệp 200MP.", isFeatured: true, imageUrl: "https://placehold.co/400x300/4F46E5/ffffff?text=Dien+Thoai+X" },
+            { id: 2, name: "Laptop Ultra Z Pro 2024", category: "Laptop", price: 32500000, description: "Thiết kế mỏng nhẹ, chip M2, màn hình Retina.", isFeatured: true, imageUrl: "https://placehold.co/400x300/F97316/ffffff?text=Laptop+Ultra" },
+            { id: 3, name: "Tai Nghe Không Dây NoiseCancel", category: "Phụ Kiện", price: 2990000, description: "Chống ồn chủ động, âm thanh Hi-Res Audio.", isFeatured: true, imageUrl: "https://placehold.co/400x300/10B981/ffffff?text=Tai+Nghe" },
+            { id: 4, name: "Đồng Hồ Thông Minh Series 8", category: "Phụ Kiện", price: 7500000, description: "Theo dõi sức khỏe 24/7, pin 7 ngày.", isFeatured: true, imageUrl: "https://placehold.co/400x300/EF4444/ffffff?text=Smart+Watch" },
+            
+            { id: 5, name: "Điện thoại Phổ Thông A1", category: "Điện Thoại", price: 5990000, description: "Pin trâu, màn hình lớn, giá sinh viên.", isFeatured: false, imageUrl: "https://placehold.co/400x300/4F46E5/ffffff?text=Dien+Thoai+A1" },
+            { id: 6, name: "Laptop Gaming RGB V7", category: "Laptop", price: 21000000, description: "Cấu hình mạnh mẽ, tản nhiệt hiệu quả cho game thủ.", isFeatured: false, imageUrl: "https://placehold.co/400x300/F97316/ffffff?text=Laptop+Gaming" },
+            { id: 7, name: "Sạc Dự Phòng 20000mAh", category: "Phụ Kiện", price: 850000, description: "Sạc nhanh 65W, dung lượng lớn, an toàn.", isFeatured: false, imageUrl: "https://placehold.co/400x300/10B981/ffffff?text=Sac+Du+Phong" },
+            { id: 8, name: "Máy Tính Bảng Tab S2", category: "Laptop", price: 11500000, description: "Vẽ, ghi chú và làm việc tiện lợi.", isFeatured: false, imageUrl: "https://placehold.co/400x300/EF4444/ffffff?text=Tablet+S2" },
+        ];
+
+        let cartCount = 0;
+        const cartCounter = document.getElementById('cart-counter');
+        const notificationModal = document.getElementById('notification-modal');
+
+        // Hàm định dạng tiền tệ Việt Nam Đồng
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + ' VNĐ';
+        }
+
+        // Hàm hiển thị thông báo
+        function showNotification(message) {
+            document.getElementById('notification-message').textContent = message;
+            notificationModal.classList.remove('hidden');
+            notificationModal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Ngăn cuộn nền
+            
+            // Tự động đóng sau 3 giây
+            setTimeout(hideNotification, 3000);
+        }
+
+        // Hàm ẩn thông báo
+        function hideNotification() {
+            notificationModal.classList.add('hidden');
+            notificationModal.classList.remove('flex');
+            document.body.style.overflow = ''; // Cho phép cuộn lại
+        }
+
+        // Hàm xử lý "Thêm vào Giỏ hàng"
+        function addToCart(productName) {
+            cartCount++;
+            cartCounter.textContent = cartCount;
+            showNotification(`Đã thêm ${productName} vào giỏ hàng!`);
+        }
+
+        // Hàm tạo Product Card
+        function createProductCard(product) {
+            return `
+                <div id="${product.category.replace(/\s/g, '-')}" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden flex flex-col group">
+                    <!-- Image -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="${product.imageUrl}" onerror="this.onerror=null; this.src='https://placehold.co/400x300/94A3B8/ffffff?text=No+Image'" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-4 flex flex-col flex-grow">
+                        <span class="text-xs font-semibold uppercase text-indigo-500 mb-1">${product.category}</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 truncate">${product.name}</h3>
+                        <p class="text-sm text-gray-600 mb-3 flex-grow">${product.description}</p>
+                        
+                        <div class="flex items-end justify-between mt-auto pt-2 border-t border-gray-100">
+                            <span class="text-2xl font-extrabold text-red-600">
+                                ${formatCurrency(product.price)}
+                            </span>
+                            
+                            <button onclick="addToCart('${product.name}')" class="px-4 py-2 bg-teal-500 text-white text-sm font-semibold rounded-lg hover:bg-teal-600 transition duration-150 transform hover:-translate-y-0.5 shadow-md">
+                                Thêm vào Giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chèn các card sản phẩm vào DOM
+        window.onload = function() {
+            const featuredContainer = document.getElementById('featured-products-container');
+            const allContainer = document.getElementById('all-products-container');
+
+            if (featuredContainer) {
+                const featuredProducts = products.filter(p => p.isFeatured);
+                featuredContainer.innerHTML = featuredProducts.map(createProductCard).join('');
+            }
+
+            if (allContainer) {
+                allContainer.innerHTML = products.map(createProductCard).join('');
+            }
+        };
+
+    </script>
+</body>
+</html>
